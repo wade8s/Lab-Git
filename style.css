@@ -1,0 +1,405 @@
+/* Переменные для легкой смены тем (Палитра из макета) */
+:root {
+    --bg-site: #CAD2C5;          /* Ash Grey (Общий фон страницы) */
+    --bg-container: #ffffff;     /* Белая подложка сайта-ленты */
+    --text-main: #2F3E46;        /* Charcoal Blue (Основной текст) */
+    --text-muted: #52796F;       /* Deep Teal (Вторичный текст) */
+    --header-bg: #fdfdfd;        /* Фон шапки */
+    --border-color: #84A98C;     /* Muted Teal для рамок и линий */
+    
+    /* Секции */
+    --services-bg: #f8faf8;
+    --service-card-bg: #ffffff;
+    --booking-bg: #84A98C;       /* Muted Teal для формы */
+    --booking-text: #ffffff;
+    --contacts-bg: #52796F;      /* Deep Teal для контактов */
+    --contacts-text: #ffffff;
+    --footer-bg: #354F52;        /* Dark Slate Grey */
+    --footer-text: #CAD2C5;
+    
+    /* Кнопки */
+    --btn-main: #354F52;
+    --btn-main-text: #ffffff;
+    --btn-sec: #2F3E46;
+    --btn-sec-text: #ffffff;
+}
+
+/* Темная тема (Ночной режим) */
+[data-theme="dark"] {
+    --bg-site: #2F3E46;          /* Charcoal Blue */
+    --bg-container: #354F52;     /* Dark Slate Grey */
+    --text-main: #CAD2C5;        /* Ash Grey */
+    --text-muted: #84A98C;       /* Muted Teal */
+    --header-bg: #2F3E46;
+    --border-color: #52796F;
+    
+    --services-bg: #2F3E46;
+    --service-card-bg: #354F52;
+    --booking-bg: #52796F;
+    --booking-text: #ffffff;
+    --contacts-bg: #2F3E46;
+    --contacts-text: #ffffff;
+    --footer-bg: #2F3E46;
+    --footer-text: #84A98C;
+    
+    --btn-main: #84A98C;
+    --btn-main-text: #2F3E46;
+    --btn-sec: #CAD2C5;
+    --btn-sec-text: #2F3E46;
+}
+
+/* Базовые стили */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Segoe UI', Arial, sans-serif; 
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s; 
+}
+
+body { 
+    background-color: var(--bg-site); 
+    color: var(--text-main); 
+    line-height: 1.6; 
+    padding: 20px 0; 
+}
+
+/* Главный контейнер (Фиксированная ширина, поля по бокам) */
+.site-container { 
+    max-width: 1000px; 
+    margin: 0 auto; 
+    background-color: var(--bg-container); 
+    box-shadow: 0 0 20px rgba(0,0,0,0.15); 
+    border-radius: 8px; 
+    overflow: hidden; 
+}
+
+/* Навигационная панель */
+header { 
+    border-bottom: 2px solid var(--border-color); 
+    background: var(--header-bg); 
+}
+
+.nav-container { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 15px 20px; 
+    flex-wrap: wrap; 
+    gap: 15px; 
+}
+
+/* Иконка-логотип */
+.logo-area { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    font-size: 18px; 
+    font-weight: bold; 
+    color: var(--text-main); 
+}
+
+.logo-icon { 
+    width: 30px; 
+    height: 30px; 
+    fill: var(--text-muted); 
+}
+
+/* Меню */
+.nav-menu { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    flex-wrap: wrap; 
+    font-size: 14px; 
+}
+
+.nav-menu a { 
+    text-decoration: none; 
+    color: var(--text-main); 
+    font-weight: 500; 
+}
+
+.nav-menu a:hover { 
+    color: var(--text-muted); 
+    text-decoration: underline; 
+}
+
+/* Кнопки переключения языков и тем */
+.lang-box { 
+    display: flex; 
+    gap: 8px; 
+    align-items: center; 
+}
+
+.flag-btn { 
+    font-size: 20px; 
+    cursor: pointer; 
+    background: none; 
+    border: none; 
+    opacity: 0.7; 
+}
+
+.flag-btn:hover, .flag-btn.active { 
+    opacity: 1; 
+    transform: scale(1.1); 
+}
+
+.theme-toggle-btn { 
+    background: none; 
+    border: none; 
+    font-size: 20px; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    padding: 2px; 
+}
+
+/* Разделы сайта */
+section { 
+    padding: 40px 20px; 
+    border-bottom: 1px solid var(--border-color); 
+}
+
+h2 { 
+    font-size: 24px; 
+    margin-bottom: 20px; 
+    font-weight: 600; 
+    color: var(--text-main); 
+}
+
+/* О нас */
+.about-block { 
+    display: flex; 
+    gap: 30px; 
+    align-items: center; 
+}
+
+.about-text { 
+    flex: 1; 
+    font-size: 16px; 
+}
+
+.about-image-placeholder {
+    width: 280px;
+    height: 320px;
+    background-color: var(--bg-site);
+    border-radius: 6px;
+    overflow: hidden; /* Важно: обрежет углы картинки по border-radius */
+    
+    /* Эти свойства можно удалить или оставить, они больше не влияют на картинку: */
+    /* display: flex; */
+    /* align-items: center; */
+    /* text-align: center; */
+    /* justify-content: center; */
+    /* color: var(--text-main); */
+    /* font-size: 14px; */
+    /* padding: 15px; */ /* Удалено, чтобы фото встало вплотную к краям */
+    /* border: 2px dashed var(--border-color); */ /* Удалено, чтобы убрать пунктир */
+}
+
+/* Обязательно добавьте этот селектор ниже, чтобы само фото адаптировалось под рамку */
+.about-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Фото заполнит все 280x320px без искажения пропорций */
+    display: block;
+}
+
+
+/* Услуги */
+.services-catalog { 
+    background-color: var(--services-bg); 
+    border: 1px solid var(--border-color); 
+    padding: 25px; 
+    border-radius: 6px; 
+}
+
+.services-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+    gap: 20px; 
+    margin-top: 20px; 
+}
+
+.service-item { 
+    background: var(--service-card-bg); 
+    padding: 20px; 
+    border: 1px solid var(--border-color); 
+    border-radius: 6px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02); 
+}
+
+.service-item h3 { 
+    font-size: 18px; 
+    margin-bottom: 8px; 
+    color: var(--text-main); 
+}
+
+.service-item p { 
+    font-size: 14px; 
+    color: var(--text-main); 
+    opacity: 0.85; 
+    margin-bottom: 15px; 
+}
+
+.service-item .price { 
+    font-weight: bold; 
+    color: var(--text-muted); 
+    font-size: 16px; 
+}
+
+/* Запись и Обратная связь */
+.booking-section { 
+    background-color: var(--booking-bg); 
+    color: var(--booking-text); 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    padding: 50px 20px; 
+}
+
+.booking-container { 
+    width: 100%; 
+    max-width: 500px; 
+}
+
+.booking-title { 
+    font-size: 20px; 
+    text-align: center; 
+    margin-bottom: 25px; 
+    font-weight: 600; 
+}
+
+.form-group { 
+    margin-bottom: 14px; 
+}
+
+.form-group input, .form-group textarea, .form-group select { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid rgba(0,0,0,0.15); 
+    border-radius: 6px; 
+    font-size: 14px; 
+    background: #ffffff; 
+    color: #333; 
+}
+
+.form-group textarea { 
+    height: 90px; 
+    resize: vertical; 
+}
+
+/* Кнопки формы */
+.btn-submit { 
+    width: 100%; 
+    padding: 14px; 
+    background-color: var(--btn-main); 
+    color: var(--btn-main-text); 
+    border: none; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-size: 15px; 
+    margin-bottom: 15px; 
+    font-weight: bold; 
+}
+
+.btn-submit:hover { 
+    opacity: 0.9; 
+}
+
+.btn-question { 
+    width: 100%; 
+    padding: 14px; 
+    background-color: transparent; 
+    color: var(--booking-text); 
+    border: 2px solid var(--booking-text); 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-size: 15px; 
+    font-weight: 500; 
+}
+
+.btn-question:hover { 
+    background: rgba(255,255,255,0.1); 
+}
+
+/* Контакты */
+.contacts-block { 
+    background-color: var(--contacts-bg); 
+    color: var(--contacts-text); 
+    padding: 25px; 
+    max-width: 500px; 
+    margin: 40px auto 0 auto; 
+    border-radius: 6px; 
+}
+
+.contacts-block p { 
+    margin-bottom: 10px; 
+    font-size: 15px; 
+}
+
+.map-placeholder-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 180px;
+    background-color: rgba(255, 255, 255, 0.08); /* Чуть светлее фона */
+    border: 2px dashed var(--border-color);
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+
+/* Подвал */
+footer { 
+    background-color: var(--footer-bg); 
+    color: var(--footer-text); 
+    padding: 25px 20px; 
+    font-size: 14px; 
+}
+
+.footer-links { 
+    display: flex; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    align-items: center; 
+}
+
+.footer-links a { 
+    color: var(--footer-text); 
+    text-decoration: none; 
+}
+
+.footer-links a:hover { 
+    text-decoration: underline; 
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    body { 
+        padding: 0; 
+    }
+    .site-container { 
+        border-radius: 0; 
+    }
+    .about-block { 
+        flex-direction: column-reverse; 
+        text-align: center; 
+    }
+    .about-image-placeholder { 
+        width: 100%; 
+        height: 240px; 
+    }
+    .nav-container { 
+        flex-direction: column; 
+        text-align: center; 
+    }
+    .nav-menu { 
+        justify-content: center; 
+    }
+
+}

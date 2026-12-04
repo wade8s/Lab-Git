@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Салон массажа — Натуральный баланс и релакс</title>
+    
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" type="image/png" href="./img/icons8-lotus-pulsar-color-32.png">
+
+</head>
+<body>
+
+    <div class="site-container">
+        
+        <!--Иконка салона, Навигация, Языки и Тема -->
+        <header>
+            <div class="nav-container">
+                <div class="logo-area">
+                    <img src="./img/icons8-lotus-pulsar-color-32.png" alt="">
+                    <span data-translate="logo_text">Лотос Релакс</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#about" data-translate="nav_about">О нас</a> | 
+                    <a href="#catalog" data-translate="nav_services">Услуги</a> | 
+                    <a href="#booking" data-translate="nav_booking">Запись</a> | 
+                    <a href="#contacts" data-translate="nav_contacts">Контакты</a> | 
+                    
+                    <!-- Текстовый переключатель языков, работающий везде одинаково -->
+                    <div class="lang-box">
+                        <button class="flag-btn active" id="lang-ru" onclick="switchLang('ru')" title="Русский">RU</button>
+                        <button class="flag-btn" id="lang-en" onclick="switchLang('en')" title="English">US</button>
+                        <button class="flag-btn" id="lang-ko" onclick="switchLang('ko')" title="한국어">KR</button>
+                    </div> |
+                    
+                    <!-- Переключатель темы -->
+                    <button class="theme-toggle-btn" id="themeToggle" title="Переключить тему">
+                        <span id="themeIcon">☀️</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Секция: О нас -->
+        <section id="about">
+            <h2 data-translate="about_title">О нас</h2>
+            <div class="about-block">
+                <div class="about-text">
+                    <p data-translate="about_p1">Добро пожаловать в пространство гармонии и восстановления. Наш массажный салон предлагает профессиональные программы ухода за телом, помогающие вернуть тонус, снять накопленный стресс и обрести внутренний баланс.</p>
+                    <br>
+                    <p data-translate="about_p2">Мы используем исключительно натуральные премиальные масла и индивидуальный подход к каждому гостю, сочетая традиционные техники с современными методиками оздоровления.</p>
+                </div>
+                <div class="about-image-placeholder">
+                    <img src="./img/dizain.jpg" alt="Фото интерьера">
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Каталог услуг -->
+        <section id="catalog">
+            <h2 data-translate="catalog_title">Каталог услуг</h2>
+            <div class="services-catalog">
+                <p data-translate="catalog_subtitle">Погрузитесь в атмосферу спокойствия и здоровья. Наши услуги(длительность 40-90 мин):</p>
+                
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h3 data-translate="service1_title">Классический (общий)</h3>
+                        <p data-translate="service1_desc">Классические техники для снятия напряжения, улучшения кровообращения и общего тонуса мышц.</p>
+                        <p class="price"><span data-translate="price_from">от</span> 2 500 ₽</p>
+                    </div>
+                    <div class="service-item">
+                        <h3 data-translate="service2_title">Расслабляющий (SPA)</h3>
+                        <p data-translate="service2_desc">Мягкий антистресс-массаж с аромамаслами для глубокого релакса и восстановления сил.</p>
+                        <p class="price"><span data-translate="price_from">от</span> 3 000 ₽</p>
+                    </div>
+                    <div class="service-item">
+                        <h3 data-translate="service3_title">Лечебно-восстановительный</h3>
+                        <p data-translate="service3_desc">Направленная проработка проблемных зон, снятие зажимов и восстановление подвижности.</p>
+                        <p class="price"><span data-translate="price_from">от</span> 2 800 ₽</p>
+                    </div>
+                    <div class="service-item">
+                        <h3 data-translate="service4_title">Лимфодренажный</h3>
+                        <p data-translate="service4_desc">Ускорение лимфотока, выведение лишней жидкости и бережное очищение организма от токсинов.</p>
+                        <p class="price"><span data-translate="price_from">от</span> 2 700 ₽</p>
+                    </div>
+                    <div class="service-item">
+                        <h3 data-translate="service5_title">Тейпирование (Одна аппликация)</h3>
+                        <p data-translate="service5_desc">Наложение эластичных лент для поддержки мышц, фиксации суставов и снятия болевого синдрома.</p>
+                        <p class="price"><span data-translate="price_from">от</span> 800 ₽</p>
+                    </div>
+                    <div class="service-item">
+                        <h3 data-translate="service6_title">Лечебная физкультура</h3>
+                        <p data-translate="service6_desc">Индивидуальный комплекс упражнений под контролем мастера для закрепления эффекта массажа.</p>
+                        <p class="price"><span data-translate="price_from">от</span> 1 500 ₽</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Запись и контакты -->
+        <section id="booking" class="booking-section">
+            <div class="booking-container">
+                <div class="booking-title" data-translate="booking_title">Запись на прием / обратная связь</div>
+                
+                <form id="appointmentForm" action="#" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="firstName" id="input-name" placeholder="Ваше имя:" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="contact" id="input-contact" placeholder="Номер телефона / Почта:" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="select-service" name="service" required>
+                            <option value="" disabled selected id="opt-default">Вид услуги:</option>
+                            <option value="classic" data-translate="service1_title">Классический (общий)</option>
+                            <option value="relax" data-translate="service2_title">Расслабляющий (SPA)</option>
+                            <option value="therapeutic" data-translate="service3_title">Лечебно-восстановительный</option>
+                            <option value="lymphatic" data-translate="service4_title">Лимфодренажный</option>
+                            <option value="taping" data-translate="service5_title">Тейпирование (Одна аппликация)</option>
+                            <option value="lfk" data-translate="service6_title">Лечебная физкультура</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="date" id="input-date" placeholder="Дата / желаемое время:">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="input-comment" name="comment" placeholder="Ваши пожелания или противопоказания..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit" data-translate="btn_submit">Оставить заявку</button>
+                    <p id="formStatus"></p>
+                </form>
+
+            </div>
+
+            <!--Контакты-->
+            <div id="contacts" class="contacts-block">
+                <p><strong data-translate="contacts_heading">Контакты:</strong></p>
+                <br>
+                <p><strong data-translate="time_label">Время работы:</strong> 9:00 - 22:00, <span data-translate="days_label"> пн-пт</span></p>
+                <p><strong data-translate="phone_label">Телефон:</strong> +7 (999) 123-45-67</p>
+                <p><strong data-translate="email_label">Почта:</strong> welcome@lotusrelax.ru</p>
+                <p><strong data-translate="address_label">Адрес:</strong><span data-translate="current_address"> Москва, переулок Сивцев Вражек, 37/16</span> </p>
+                <div class="map-placeholder">
+                    <img src="./img/map.png" alt="г. Москва, переулок Сивцев Вражек, 37/16">
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Подвал -->
+        <footer>
+            <div class="footer-links">
+                
+            </div>
+        </footer>
+
+    </div>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>
