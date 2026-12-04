@@ -4,15 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Салон массажа — Натуральный баланс и релакс</title>
-    
     <link rel="stylesheet" href="./style.css">
     <link rel="icon" type="image/png" href="./img/icons8-lotus-pulsar-color-32.png">
-
 </head>
-<body>
 
+<body>
     <div class="site-container">
-        
         <!--Иконка салона, Навигация, Языки и Тема -->
         <header>
             <div class="nav-container">
@@ -25,14 +22,12 @@
                     <a href="#catalog" data-translate="nav_services">Услуги</a> | 
                     <a href="#booking" data-translate="nav_booking">Запись</a> | 
                     <a href="#contacts" data-translate="nav_contacts">Контакты</a> | 
-                    
                     <!-- Текстовый переключатель языков, работающий везде одинаково -->
                     <div class="lang-box">
                         <button class="flag-btn active" id="lang-ru" onclick="switchLang('ru')" title="Русский">RU</button>
                         <button class="flag-btn" id="lang-en" onclick="switchLang('en')" title="English">US</button>
                         <button class="flag-btn" id="lang-ko" onclick="switchLang('ko')" title="한국어">KR</button>
-                    </div> |
-                    
+                    </div>
                     <!-- Переключатель темы -->
                     <button class="theme-toggle-btn" id="themeToggle" title="Переключить тему">
                         <span id="themeIcon">☀️</span>
@@ -40,7 +35,6 @@
                 </nav>
             </div>
         </header>
-
         <!-- Секция: О нас -->
         <section id="about">
             <h2 data-translate="about_title">О нас</h2>
@@ -55,7 +49,6 @@
                 </div>
             </div>
         </section>
-
         <!-- Секция: Каталог услуг -->
         <section id="catalog">
             <h2 data-translate="catalog_title">Каталог услуг</h2>
@@ -96,12 +89,10 @@
                 </div>
             </div>
         </section>
-
         <!-- Секция: Запись и контакты -->
         <section id="booking" class="booking-section">
             <div class="booking-container">
                 <div class="booking-title" data-translate="booking_title">Запись на прием / обратная связь</div>
-                
                 <form id="appointmentForm" action="#" method="POST">
                     <div class="form-group">
                         <input type="text" name="firstName" id="input-name" placeholder="Ваше имя:" required>
@@ -126,13 +117,10 @@
                     <div class="form-group">
                         <textarea id="input-comment" name="comment" placeholder="Ваши пожелания или противопоказания..."></textarea>
                     </div>
-                    
                     <button type="submit" class="btn-submit" data-translate="btn_submit">Оставить заявку</button>
                     <p id="formStatus"></p>
                 </form>
-
             </div>
-
             <!--Контакты-->
             <div id="contacts" class="contacts-block">
                 <p><strong data-translate="contacts_heading">Контакты:</strong></p>
@@ -145,18 +133,12 @@
                     <img src="./img/map.png" alt="г. Москва, переулок Сивцев Вражек, 37/16">
                 </div>
             </div>
-
         </section>
-
         <!-- Подвал -->
         <footer>
-            <div class="footer-links">
-                
-            </div>
+            <div class="footer-links"></div>
         </footer>
-
     </div>
-
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
     <script src="./script.js"></script>
 </body>
